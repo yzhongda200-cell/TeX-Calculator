@@ -1,0 +1,150 @@
+\input zybitwise.tex
+\begingroup
+\catcode`\@=11
+\catcode`\[=4
+\catcode`\]=4
+\catcode`\<=4
+\catcode`\>=4
+\catcode`\$=4
+\catcode`\"=4
+\catcode`\/=4
+\gdef\zycalc@zyexpr@xor@cat{6}
+\gdef\zycalc@zyexpr@and@cat{6}
+\gdef\zycalc@zyexpr@or@cat{6}
+\gdef\zycalc@zyexpr@nand@cat{6}
+\gdef\zycalc@zyexpr@xor@order{3}
+\gdef\zycalc@zyexpr@and@order{3}
+\gdef\zycalc@zyexpr@or@order{3}
+\gdef\zycalc@zyexpr@nand@order{3}
+\gdef\zycalc@zyexpr@e@xor@op{\zycalc@zyexpr@e@op@left}
+\gdef\zycalc@zyexpr@e@and@op{\zycalc@zyexpr@e@op@left}
+\gdef\zycalc@zyexpr@e@or@op{\zycalc@zyexpr@e@op@left}
+\gdef\zycalc@zyexpr@e@nand@op{\zycalc@zyexpr@e@op@left}
+\gdef\zycalc@zyexpr@xor@op#1#2{%
+	\zycalc@zyexpr@xor@op@a#1\zycalc@relax#2\zycalc@relax
+}
+\gdef\zycalc@zyexpr@xor@op@a#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifx[#1
+		{\zycalc@ifx[#3
+			{\zycalc@zyexpr@xor@op@b#1#2\zycalc@relax#3#4\zycalc@relax}
+			{:\zycalc@zyexpr@error@message:}}
+		{\zycalc@ifx$#1
+			{\zycalc@ifx$#3
+				{\zycalc@zyexpr@xor@op@e#1#2#3#4}
+				{:\zycalc@zyexpr@error@message:}}
+			{:\zycalc@zyexpr@error@message:}}%
+}
+\gdef\zycalc@zyexpr@xor@op@b[#1#2]\zycalc@relax[#3#4]\zycalc@relax{%
+	\zycalc@ifx-#1
+		{:\zycalc@zyexpr@error@message:}
+		{\zycalc@ifx-#3
+			{:\zycalc@zyexpr@error@message:}
+			{\expandafter\zycalc@zyexpr@xor@op@c\expandafter[\romannumeral-`?\zycalc@zyexpr@int#1#2\zycalc@relax][#3#4]}}%
+}
+\gdef\zycalc@zyexpr@xor@op@c[#1][#2]{%
+	\expandafter\zycalc@zyexpr@xor@op@d\expandafter[\romannumeral-`?\zycalc@zyexpr@int#2\zycalc@relax][#1]%
+}
+\gdef\zycalc@zyexpr@xor@op@d[#1][#2]{%
+	\expandafter[\romannumeral-`?\zyxor{#1}{#2}/1]%
+}
+\gdef\zycalc@zyexpr@xor@op@e$#1$$#2${%
+	\ifnum\csname zycalc@zyexpr@#1@bool\endcsname=\csname zycalc@zyexpr@#2@bool\endcsname\noexpand\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+		{$false$}
+		{$true$}%
+}
+\gdef\zycalc@zyexpr@and@op#1#2{%
+	\zycalc@zyexpr@and@op@a#1\zycalc@relax#2\zycalc@relax
+}
+\gdef\zycalc@zyexpr@and@op@a#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifx[#1
+		{\zycalc@ifx[#3
+			{\zycalc@zyexpr@and@op@b#1#2\zycalc@relax#3#4\zycalc@relax}
+			{:\zycalc@zyexpr@error@message:}}
+		{\zycalc@ifx$#1
+			{\zycalc@ifx$#3
+				{\zycalc@zyexpr@and@op@e#1#2#3#4}
+				{:\zycalc@zyexpr@error@message:}}
+			{:\zycalc@zyexpr@error@message:}}%
+}
+\gdef\zycalc@zyexpr@and@op@b[#1#2]\zycalc@relax[#3#4]\zycalc@relax{%
+	\zycalc@ifx-#1
+		{:\zycalc@zyexpr@error@message:}
+		{\zycalc@ifx-#3
+			{:\zycalc@zyexpr@error@message:}
+			{\expandafter\zycalc@zyexpr@and@op@c\expandafter[\romannumeral-`?\zycalc@zyexpr@int#1#2\zycalc@relax][#3#4]}}%
+}
+\gdef\zycalc@zyexpr@and@op@c[#1][#2]{%
+	\expandafter\zycalc@zyexpr@and@op@d\expandafter[\romannumeral-`?\zycalc@zyexpr@int#2\zycalc@relax][#1]%
+}
+\gdef\zycalc@zyexpr@and@op@d[#1][#2]{%
+	\expandafter[\romannumeral-`?\zyand{#1}{#2}/1]%
+}
+\gdef\zycalc@zyexpr@and@op@e$#1$$#2${%
+	\ifnum\csname zycalc@zyexpr@#1@bool\endcsname\csname zycalc@zyexpr@#2@bool\endcsname=11 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+		{$true$}
+		{$false$}%
+}\gdef\zycalc@zyexpr@or@op#1#2{%
+	\zycalc@zyexpr@or@op@a#1\zycalc@relax#2\zycalc@relax
+}
+\gdef\zycalc@zyexpr@or@op@a#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifx[#1
+		{\zycalc@ifx[#3
+			{\zycalc@zyexpr@or@op@b#1#2\zycalc@relax#3#4\zycalc@relax}
+			{:\zycalc@zyexpr@error@message:}}
+		{\zycalc@ifx$#1
+			{\zycalc@ifx$#3
+				{\zycalc@zyexpr@or@op@e#1#2#3#4}
+				{:\zycalc@zyexpr@error@message:}}
+			{:\zycalc@zyexpr@error@message:}}%
+}
+\gdef\zycalc@zyexpr@or@op@b[#1#2]\zycalc@relax[#3#4]\zycalc@relax{%
+	\zycalc@ifx-#1
+		{:\zycalc@zyexpr@error@message:}
+		{\zycalc@ifx-#3
+			{:\zycalc@zyexpr@error@message:}
+			{\expandafter\zycalc@zyexpr@or@op@c\expandafter[\romannumeral-`?\zycalc@zyexpr@int#1#2\zycalc@relax][#3#4]}}%
+}
+\gdef\zycalc@zyexpr@or@op@c[#1][#2]{%
+	\expandafter\zycalc@zyexpr@or@op@d\expandafter[\romannumeral-`?\zycalc@zyexpr@int#2\zycalc@relax][#1]%
+}
+\gdef\zycalc@zyexpr@or@op@d[#1][#2]{%
+	\expandafter[\romannumeral-`?\zyor{#1}{#2}/1]%
+}
+\gdef\zycalc@zyexpr@or@op@e$#1$$#2${%
+	\ifnum\csname zycalc@zyexpr@#1@bool\endcsname\csname zycalc@zyexpr@#2@bool\endcsname=0 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+		{$false$}
+		{$true$}%
+}\gdef\zycalc@zyexpr@nand@op#1#2{%
+	\zycalc@zyexpr@nand@op@a#1\zycalc@relax#2\zycalc@relax
+}
+\gdef\zycalc@zyexpr@nand@op@a#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifx[#1
+		{\zycalc@ifx[#3
+			{\zycalc@zyexpr@nand@op@b#1#2\zycalc@relax#3#4\zycalc@relax}
+			{:\zycalc@zyexpr@error@message:}}
+		{\zycalc@ifx$#1
+			{\zycalc@ifx$#3
+				{\zycalc@zyexpr@nand@op@e#1#2#3#4}
+				{:\zycalc@zyexpr@error@message:}}
+			{:\zycalc@zyexpr@error@message:}}%
+}
+\gdef\zycalc@zyexpr@nand@op@b[#1#2]\zycalc@relax[#3#4]\zycalc@relax{%
+	\zycalc@ifx-#1
+		{:\zycalc@zyexpr@error@message:}
+		{\zycalc@ifx-#3
+			{:\zycalc@zyexpr@error@message:}
+			{\expandafter\zycalc@zyexpr@nand@op@c\expandafter[\romannumeral-`?\zycalc@zyexpr@int#1#2\zycalc@relax][#3#4]}}%
+}
+\gdef\zycalc@zyexpr@nand@op@c[#1][#2]{%
+	\expandafter\zycalc@zyexpr@nand@op@d\expandafter[\romannumeral-`?\zycalc@zyexpr@int#2\zycalc@relax][#1]%
+}
+\gdef\zycalc@zyexpr@nand@op@d[#1][#2]{%
+	\expandafter[\romannumeral-`?\zynand{#1}{#2}/1]%
+}
+\gdef\zycalc@zyexpr@nand@op@e$#1$$#2${%
+	\ifnum\csname zycalc@zyexpr@#1@bool\endcsname\csname zycalc@zyexpr@#2@bool\endcsname=11 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+		{$false$}
+		{$true$}%
+}
+\endgroup
+\endinput
