@@ -1,0 +1,169 @@
+\catcode`\@=11\relax
+\def\zyifcompare[#1]#2#3[#4]{%
+	\romannumeral-`?\zycalc@ifmt{#3}
+		{\zycalc@ifx{#2}{=}
+			{\zycalc@zyifcompare@eq{#1}{#4}}
+			{\zycalc@ifx{#2}{<}
+				{\zycalc@zyifcompare@lt{#1}{#4}}
+				{\zycalc@ifx{#2}{>}
+					{\zycalc@zyifcompare@lt{#4}{#1}}
+					{}}}}
+		{\zycalc@zyifcompare@a[#1]#2#3[#4]}%
+}
+\def\zycalc@zyifcompare@a[#1]#2#3#4[#5]{%
+	\zycalc@ifmt{#4}
+		{\zycalc@ifx{#3}{=}
+			{\zycalc@ifx{#2}{<}
+				{\zycalc@zyifcompare@lt{#5}{#1}
+					{\@secondoftwo}
+					{\@firstoftwo}}
+				{\zycalc@ifx{#2}{>}
+					{\zycalc@zyifcompare@lt{#1}{#5}
+						{\@secondoftwo}
+						{\@firstoftwo}}
+					{}}}
+			{\zycalc@ifx{#3}{>}
+				{\zycalc@ifx{#2}{<}
+					{\zycalc@zyifcompare@eq{#1}{#5}
+						{\@secondoftwo}
+						{\@firstoftwo}}
+					{}}
+				{}}}
+		{}%
+}
+\def\zycalc@zyifcompare@eq#1#2{%
+	\zycalc@zyifcompare@lt@eq@a#1\zycalc@relax#2\zycalc@relax
+}
+\def\zycalc@zyifcompare@lt@eq@a#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifx-#1
+		{\zycalc@ifx-#3
+			{\zycalc@zyifcompare@lt@r@a#2\zycalc@relax#4\zycalc@relax\zycalc@zyifcompare@eq@b}
+			{\@secondoftwo}}
+		{\zycalc@ifx-#3
+			{\@secondoftwo}
+			{\zycalc@zyifcompare@lt@r@a#1#2\zycalc@relax#3#4\zycalc@relax\zycalc@zyifcompare@eq@b}}%
+}
+\def\zycalc@zyifcompare@eq@b#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifx{#1}{#3}
+		{\zycalc@ifmt{#2#4}
+			{\@firstoftwo}
+			{\zycalc@ifmt{#2}
+				{\zycalc@zyifcompare@eq@b#20\zycalc@relax#4\zycalc@relax}
+				{\zycalc@ifmt{#4}
+					{\zycalc@zyifcompare@eq@b#2\zycalc@relax#40\zycalc@relax}
+					{\zycalc@zyifcompare@eq@b#2\zycalc@relax#4\zycalc@relax}}}}
+		{\@secondoftwo}%
+}
+\def\zycalc@zyifcompare@lt#1#2{%
+	\zycalc@zyifcompare@lt@a#1\zycalc@relax#2\zycalc@relax
+}
+\def\zycalc@zyifcompare@lt@a#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifx-#1
+		{\zycalc@ifx-#3
+			{\zycalc@zyifcompare@lt@b{#4}{#2}}
+			{\@firstoftwo}}
+		{\zycalc@ifx-#3
+			{\@secondoftwo}
+			{\zycalc@zyifcompare@lt@b{#1#2}{#3#4}}}%
+}
+\def\zycalc@zyifcompare@lt@b#1#2{%
+	\zycalc@zyifcompare@lt@c#1.\zycalc@relax#2.\zycalc@relax
+		{\zycalc@zyifcompare@lt@d#1.0\zycalc@relax#2.0\zycalc@relax}
+		{\zycalc@zyifcompare@lt@d#1.0\zycalc@relax#2\zycalc@relax}
+		{\zycalc@zyifcompare@lt@d#1\zycalc@relax#2.0\zycalc@relax}
+		{\zycalc@zyifcompare@lt@d#1\zycalc@relax#2\zycalc@relax}
+		{}%
+}
+\def\zycalc@zyifcompare@lt@c#1.#2\zycalc@relax#3.#4\zycalc@relax{%
+	\zycalc@ifmt{#2}
+		{\zycalc@ifmt{#4}
+			{\zycalc@firstoffive}
+			{\zycalc@secondoffive}}
+		{\zycalc@ifmt{#4}
+			{\zycalc@thirdoffive}
+			{\zycalc@fourthoffive}}%
+}
+\def\zycalc@zyifcompare@lt@d#1.#2\zycalc@relax#3.#4\zycalc@relax{%
+	\zycalc@zyifcompare@lt@r@a#1\zycalc@relax#3\zycalc@relax\zycalc@zyifcompare@lt@r@b\zycalc@relax\zycalc@relax
+		{\zycalc@zyifcompare@lt@e#2\zycalc@relax#4\zycalc@relax}%
+}
+\def\zycalc@zyifcompare@lt@e#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\ifnum#1=#3 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+		{\zycalc@ifmt{#2#4}
+			{\@secondoftwo}
+			{\zycalc@ifmt{#2}
+				{\zycalc@zyifcompare@lt@e0\zycalc@relax#4\zycalc@relax}
+				{\zycalc@ifmt{#4}
+					{\zycalc@zyifcompare@lt@e#2\zycalc@relax0\zycalc@relax}
+					{\zycalc@zyifcompare@lt@e#2\zycalc@relax#4\zycalc@relax}}}}
+		{\ifnum#1<#3 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi}%
+}
+\def\zycalc@zyifcompare@lt@r@a#1#2\zycalc@relax#3\zycalc@relax{%
+	\zycalc@ifmt{#2}
+			{\zycalc@zyifcompare@lt@r@aa#3\zycalc@relax#1\zycalc@relax}
+			{\zycalc@ifx0#1
+				{\zycalc@zyifcompare@lt@r@a#2\zycalc@relax#3\zycalc@relax}
+				{\zycalc@zyifcompare@lt@r@aa#3\zycalc@relax#1#2\zycalc@relax}}%
+}
+\def\zycalc@zyifcompare@lt@r@aa#1#2\zycalc@relax#3\zycalc@relax#4{%
+	\zycalc@ifmt{#2}
+		{#4#3;\zycalc@relax#1;\zycalc@relax}
+		{\zycalc@ifx0#1
+			{\zycalc@zyifcompare@lt@r@aa#2\zycalc@relax#3\zycalc@relax#4}
+			{#4#3;\zycalc@relax#1#2;\zycalc@relax}}%
+}
+\def\zycalc@zyifcompare@lt@r@b#1#2\zycalc@relax#3#4\zycalc@relax#5\zycalc@relax#6\zycalc@relax{%
+	\zycalc@ifmt{#2#4}
+		{\@secondoftwo{}}
+		{\zycalc@ifmt{#2}
+			{\@firstoftwo\@firstoftwo}
+			{\zycalc@ifmt{#4}
+				{\zycalc@fifthoffive{}{}}
+				{\ifnum#1=#3 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+					{\zycalc@zyifcompare@lt@r@b#2\zycalc@relax#4\zycalc@relax#5#1\zycalc@relax#6#3\zycalc@relax}
+					{\zycalc@zyifcompare@lt@r@bb#2\zycalc@relax#4\zycalc@relax#5#1\zycalc@relax#6#3\zycalc@relax}}}}%
+}
+\def\zycalc@zyifcompare@lt@r@bb#1#2\zycalc@relax#3#4\zycalc@relax#5\zycalc@relax#6\zycalc@relax{%
+	\zycalc@ifmt{#2#4}
+		{\zycalc@zyifcompare@lt@f#5\zycalc@relax#6\zycalc@relax}
+		{\zycalc@ifmt{#2}
+			{\@firstoftwo\@firstoftwo}
+			{\zycalc@ifmt{#4}
+				{\zycalc@fifthoffive{}{}}
+				{\zycalc@zyifcompare@lt@r@bb#2\zycalc@relax#4\zycalc@relax#5#1\zycalc@relax#6#3\zycalc@relax}}}%
+}
+\def\zycalc@zyifcompare@lt@f#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifmt{#2}
+		{\ifnum#1<#3 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+			{\@firstoftwo\@firstoftwo}
+			{\@firstoftwo\@secondoftwo}}
+		{\ifnum#1<#3 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+			{\@firstoftwo\@firstoftwo}
+			{\ifnum#1=#3 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+				{\zycalc@zyifcompare@lt@f#2\zycalc@relax#4\zycalc@relax}
+				{\@firstoftwo\@secondoftwo}}}%
+}
+\def\zycalc@relax{\zycalc@relax@}
+\def\zycalc@ifx#1#2{%
+	\ifx#1#2%
+		\expandafter\@firstoftwo
+	\else
+		\expandafter\@secondoftwo
+	\fi
+}
+\def\zycalc@ifmt#1{%
+	\ifx\zycalc@relax#1\zycalc@relax
+		\expandafter\@firstoftwo
+	\else
+		\expandafter\@secondoftwo
+	\fi
+}
+\long\def\zycalc@firstoffive#1#2#3#4#5{#1}
+\long\def\zycalc@secondoffive#1#2#3#4#5{#2}
+\long\def\zycalc@thirdoffive#1#2#3#4#5{#3}
+\long\def\zycalc@fourthoffive#1#2#3#4#5{#4}
+\long\def\zycalc@fifthoffive#1#2#3#4#5{#5}
+\long\def\@firstoftwo#1#2{#1}
+\long\def\@secondoftwo#1#2{#2}
+\catcode`\@=12\relax
+\endinput

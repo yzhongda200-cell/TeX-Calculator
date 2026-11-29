@@ -1,0 +1,156 @@
+\catcode`\@=11\relax
+\def\zycalc@relax{\zycalc@relax@}
+\def\nimsum#1#2{%
+	\romannumeral-`?\zycalc@zybitwise[0][0]\zycalc@relax#1.\zycalc@relax#2.\zycalc@relax\zycalc@relax
+}
+\def\zyxor#1#2{%
+	\romannumeral-`?\zycalc@zybitwise[0][0]\zycalc@relax#1.\zycalc@relax#2.\zycalc@relax\zycalc@relax
+}
+\def\zyand#1#2{%
+	\romannumeral-`?\zycalc@zybitwise@[0][0]\zycalc@relax#1.\zycalc@relax#2.\zycalc@relax\zycalc@zybitwise@and\zycalc@relax
+}
+\def\zyor#1#2{%
+	\romannumeral-`?\zycalc@zybitwise@[0][0]\zycalc@relax#1.\zycalc@relax#2.\zycalc@relax\zycalc@zybitwise@or\zycalc@relax
+}
+\def\zynand#1#2{%
+	\romannumeral-`?\zycalc@zybitwise@[0][0]\zycalc@relax#1.\zycalc@relax#2.\zycalc@relax\zycalc@zybitwise@nand\zycalc@relax
+}
+\def\zycalc@zybitwise#1[#2]#3[#4]\zycalc@relax#5#6\zycalc@relax#7#8\zycalc@relax{%
+	\zycalc@ifmt{#6#8}
+		{\zycalc@zybitwise@a#1\zycalc@relax#3\zycalc@relax
+			{\zycalc@ifx{#2}{#4}
+				{\zycalc@zybitwise@b0\zycalc@relax}
+				{\zycalc@zybitwise@b1\zycalc@relax}}
+			{\zycalc@ifx{#2}{#4}
+				{\zycalc@zybitwise[0][0]\zycalc@relax#3.\zycalc@relax#1.\zycalc@relax0}
+				{\zycalc@zybitwise[0][0]\zycalc@relax#3.\zycalc@relax#1.\zycalc@relax1}}}
+		{\zycalc@ifmt{#6}
+			{\zycalc@zybitwise#3[#4]#1[#2]\zycalc@relax#7#8\zycalc@relax#5\zycalc@relax}
+			{\zycalc@ifmt{#1}
+				{\expandafter\expandafter\expandafter\zycalc@zybitwise\csname zycalc@zybitwise@#2#5\endcsname{#1}#3[#4]\zycalc@relax#6\zycalc@relax#7#8\zycalc@relax}
+				{\expandafter\zycalc@zybitwise\romannumeral-`?\expandafter\expandafter\expandafter\zycalc@zybitwise@snap\csname zycalc@zybitwise@#2#5\endcsname{#1}#3[#4]\zycalc@relax#6\zycalc@relax#7#8\zycalc@relax}}}%
+}
+\def\zycalc@zybitwise@#1[#2]#3[#4]\zycalc@relax#5#6\zycalc@relax#7#8\zycalc@relax#9{%
+	\zycalc@ifmt{#6#8}
+		{\zycalc@zybitwise@a#1\zycalc@relax#3\zycalc@relax
+			{#9{#2}{#4}
+				{\zycalc@zybitwise@b0\zycalc@relax}
+				{\zycalc@zybitwise@b1\zycalc@relax}}
+			{#9{#2}{#4}
+				{\zycalc@zybitwise@[0][0]\zycalc@relax#3.\zycalc@relax#1.\zycalc@relax#90}
+				{\zycalc@zybitwise@[0][0]\zycalc@relax#3.\zycalc@relax#1.\zycalc@relax#91}}}
+		{\zycalc@ifmt{#6}
+			{\zycalc@zybitwise@#3[#4]#1[#2]\zycalc@relax#7#8\zycalc@relax#5\zycalc@relax#9}
+			{\zycalc@ifmt{#1}
+				{\expandafter\expandafter\expandafter\zycalc@zybitwise@\csname zycalc@zybitwise@#2#5\endcsname{#1}#3[#4]\zycalc@relax#6\zycalc@relax#7#8\zycalc@relax#9}
+				{\expandafter\zycalc@zybitwise@\romannumeral-`?\expandafter\expandafter\expandafter\zycalc@zybitwise@snap\csname zycalc@zybitwise@#2#5\endcsname{#1}#3[#4]\zycalc@relax#6\zycalc@relax#7#8\zycalc@relax#9}}}%
+}
+\def\zycalc@zybitwise@and#1#2{%
+	\ifnum#1#2<11
+		\expandafter\@firstoftwo
+	\else
+		\expandafter\@secondoftwo
+	\fi
+}
+\def\zycalc@zybitwise@nand#1#2{%
+	\ifnum#1#2=11
+		\expandafter\@firstoftwo
+	\else
+		\expandafter\@secondoftwo
+	\fi
+}
+\def\zycalc@zybitwise@or#1#2{%
+	\ifnum#1#2=0
+		\expandafter\@firstoftwo
+	\else
+		\expandafter\@secondoftwo
+	\fi
+}
+\def\zycalc@zybitwise@a#1#2\zycalc@relax#3#4\zycalc@relax{%
+	\zycalc@ifmt{#2#4}
+		{\zycalc@ifx{0}{#1}
+			{\zycalc@ifx{0}{#3}
+				{\@firstoftwo}
+				{\@secondoftwo}}
+			{\@secondoftwo}}
+		{\@secondoftwo}%
+}
+\def\zycalc@zybitwise@b#1\zycalc@relax#2{%
+	\zycalc@ifx#2\zycalc@relax
+		{\zycalc@zybitwise@reverse#1\zycalc@relax}
+		{\zycalc@zybitwise@c[#2]#1;\zycalc@relax}%
+}
+\def\zycalc@zybitwise@c#1[#2]#3#4\zycalc@relax{%
+	\zycalc@ifmt{#4}
+		{\zycalc@ifx0#2
+			{\zycalc@zybitwise@b#1\zycalc@relax}
+			{\zycalc@zybitwise@b#1#2\zycalc@relax}}
+		{\expandafter\expandafter\expandafter\zycalc@zybitwise@c\csname zycalc@zybitwise@add@#2@#3\endcsname{#1}#4\zycalc@relax}%
+}
+\def\zycalc@zybitwise@reverse#1#2\zycalc@relax{%
+	\zycalc@ifmt{#2}
+		{#1}
+		{\zycalc@zybitwise@reverse#2\zycalc@relax#1}%
+}
+\def\zycalc@zybitwise@snap#1{%
+	\zycalc@ifx{0}{#1}
+		{}
+		{#1}%
+}
+\def\zycalc@ifmt#1{%
+	\ifx\zycalc@relax#1\zycalc@relax
+		\expandafter\@firstoftwo
+	\else
+		\expandafter\@secondoftwo
+	\fi
+}
+\def\zycalc@ifx#1#2{%
+	\ifx#1#2%
+		\expandafter\@firstoftwo
+	\else
+		\expandafter\@secondoftwo
+	\fi
+}
+\long\def\@firstoftwo#1#2{#1}
+\long\def\@secondoftwo#1#2{#2}
+\expandafter\def\csname zycalc@zybitwise@00\endcsname#1{#10[0]}
+\expandafter\def\csname zycalc@zybitwise@01\endcsname#1{#10[1]}
+\expandafter\def\csname zycalc@zybitwise@02\endcsname#1{#11[0]}
+\expandafter\def\csname zycalc@zybitwise@03\endcsname#1{#11[1]}
+\expandafter\def\csname zycalc@zybitwise@04\endcsname#1{#12[0]}
+\expandafter\def\csname zycalc@zybitwise@05\endcsname#1{#12[1]}
+\expandafter\def\csname zycalc@zybitwise@06\endcsname#1{#13[0]}
+\expandafter\def\csname zycalc@zybitwise@07\endcsname#1{#13[1]}
+\expandafter\def\csname zycalc@zybitwise@08\endcsname#1{#14[0]}
+\expandafter\def\csname zycalc@zybitwise@09\endcsname#1{#14[1]}
+\expandafter\def\csname zycalc@zybitwise@10\endcsname#1{#15[0]}
+\expandafter\def\csname zycalc@zybitwise@11\endcsname#1{#15[1]}
+\expandafter\def\csname zycalc@zybitwise@12\endcsname#1{#16[0]}
+\expandafter\def\csname zycalc@zybitwise@13\endcsname#1{#16[1]}
+\expandafter\def\csname zycalc@zybitwise@14\endcsname#1{#17[0]}
+\expandafter\def\csname zycalc@zybitwise@15\endcsname#1{#17[1]}
+\expandafter\def\csname zycalc@zybitwise@16\endcsname#1{#18[0]}
+\expandafter\def\csname zycalc@zybitwise@17\endcsname#1{#18[1]}
+\expandafter\def\csname zycalc@zybitwise@18\endcsname#1{#19[0]}
+\expandafter\def\csname zycalc@zybitwise@19\endcsname#1{#19[1]}
+\expandafter\def\csname zycalc@zybitwise@add@0@0\endcsname#1{#10[0]}
+\expandafter\def\csname zycalc@zybitwise@add@0@1\endcsname#1{#12[0]}
+\expandafter\def\csname zycalc@zybitwise@add@0@2\endcsname#1{#14[0]}
+\expandafter\def\csname zycalc@zybitwise@add@0@3\endcsname#1{#16[0]}
+\expandafter\def\csname zycalc@zybitwise@add@0@4\endcsname#1{#18[0]}
+\expandafter\def\csname zycalc@zybitwise@add@0@5\endcsname#1{#10[1]}
+\expandafter\def\csname zycalc@zybitwise@add@0@6\endcsname#1{#12[1]}
+\expandafter\def\csname zycalc@zybitwise@add@0@7\endcsname#1{#14[1]}
+\expandafter\def\csname zycalc@zybitwise@add@0@8\endcsname#1{#16[1]}
+\expandafter\def\csname zycalc@zybitwise@add@0@9\endcsname#1{#18[1]}
+\expandafter\def\csname zycalc@zybitwise@add@1@0\endcsname#1{#11[0]}
+\expandafter\def\csname zycalc@zybitwise@add@1@1\endcsname#1{#13[0]}
+\expandafter\def\csname zycalc@zybitwise@add@1@2\endcsname#1{#15[0]}
+\expandafter\def\csname zycalc@zybitwise@add@1@3\endcsname#1{#17[0]}
+\expandafter\def\csname zycalc@zybitwise@add@1@4\endcsname#1{#19[0]}
+\expandafter\def\csname zycalc@zybitwise@add@1@5\endcsname#1{#11[1]}
+\expandafter\def\csname zycalc@zybitwise@add@1@6\endcsname#1{#13[1]}
+\expandafter\def\csname zycalc@zybitwise@add@1@7\endcsname#1{#15[1]}
+\expandafter\def\csname zycalc@zybitwise@add@1@8\endcsname#1{#17[1]}
+\expandafter\def\csname zycalc@zybitwise@add@1@9\endcsname#1{#19[1]}
+\catcode`\@=12\relax
