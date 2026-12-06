@@ -62,6 +62,7 @@
 \catcode`\"=4
 \catcode`\$=4
 \catcode`\/=4
+\catcode`\,=4
 \gdef\zycalc@zyexpr@p@b#1\zycalc@relax#2#3\zycalc@relax{%
 	\zycalc@ifmt{#3}
 		{\zycalc@zyexpr@p@a#1\zycalc@relax}
@@ -278,8 +279,12 @@
 			{\zycalc@zyexpr@e@strings#1#2\zycalc@relax#3\zycalc@relax(#4)#5\zycalc@relax}
 			{\zycalc@zyexpr@e@func#1#2\zycalc@relax#3\zycalc@relax(#4)#5\zycalc@relax}}%
 }
-\gdef\zycalc@zyexpr@e@array!#1!#2\zycalc@relax#3\zycalc@relax#4\zycalc@relax{%
-	\zycalc@zyexpr@e@a#2\zycalc@relax!#1!#3\zycalc@relax#4\zycalc@relax
+\gdef\zycalc@zyexpr@e@array!#1!#2#3\zycalc@relax#4\zycalc@relax#5\zycalc@relax{%
+	\zycalc@ifmt{#3}
+		{\zycalc@zyexpr@e@b!#1!#4\zycalc@relax#5\zycalc@relax}
+		{\zycalc@ifx(#2
+			{\zycalc@zyexpr@e@op#2#3\zycalc@relax!#1!#4\zycalc@relax#5\zycalc@relax}
+			{\zycalc@zyexpr@e@a#2#3\zycalc@relax!#1!#4\zycalc@relax#5\zycalc@relax}}%
 }
 \gdef\zycalc@zyexpr@e@b#1;\zycalc@relax(#2)#3\zycalc@relax{%
 	\zycalc@ifmt{#3}
@@ -398,17 +403,21 @@
 \gdef\zycalc@zyexpr@calc(#1)#2#3\zycalc@relax#4\zycalc@relax#5{%
 	\expandafter\zycalc@gobbleexpandafter\ifx-#1\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
 		{\zycalc@zyexpr@onetype{#2}
-			{\zycalc@ifx:#2
-				{\zycalc@zyexpr@calc@b@error(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
-				{\zycalc@zyexpr@error}}
+			{\zycalc@ifx!#2
+				{\zycalc@zyexpr@calc@b@array(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
+				{\zycalc@ifx:#2
+					{\zycalc@zyexpr@calc@b@error(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
+					{\zycalc@zyexpr@error}}}
 			{\zycalc@zyexpr@calc@b@number(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
 			{\zycalc@zyexpr@calc@b@bool(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
 			{\zycalc@zyexpr@calc@b@string(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
 			{\zycalc@zyexpr@calc@b@func(#1)#2#3\zycalc@relax#4\zycalc@relax#5}}
 		{\zycalc@zyexpr@onetype{#2}
-			{\zycalc@ifx:#2
-				{\zycalc@zyexpr@calc@error(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
-				{\zycalc@zyexpr@error}}
+			{\zycalc@ifx!#2
+				{\zycalc@zyexpr@calc@array(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
+				{\zycalc@ifx:#2
+					{\zycalc@zyexpr@calc@error(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
+					{\zycalc@zyexpr@error}}}
 			{\zycalc@zyexpr@calc@number(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
 			{\zycalc@zyexpr@calc@bool(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
 			{\zycalc@zyexpr@calc@string(#1)#2#3\zycalc@relax#4\zycalc@relax#5}
@@ -417,11 +426,61 @@
 \gdef\zycalc@zyexpr@calc@a#1\zycalc@relax#2\zycalc@relax#3{%
 	#3#2\zycalc@relax#1\zycalc@relax
 }
+\gdef\zycalc@zyexpr@calc@b@array(#1)!#2!#3\zycalc@relax#4\zycalc@relax#5{%
+	\zycalc@zyexpr@calc@b@array@a#2,\zycalc@relax\zycalc@relax#3\zycalc@relax#4\zycalc@relax#5%
+}
+\gdef\zycalc@zyexpr@calc@b@array@a#1,#2\zycalc@relax#3\zycalc@relax{%
+	\zycalc@ifmt{#2}
+		{\zycalc@ifmt{#1}
+			{\zycalc@zyexpr@calc@a!#3:\zycalc@zyexpr@error@message:!}
+			{\zycalc@zyexpr@calc@b@array@b#1\zycalc@relax#3\zycalc@relax}}
+		{\zycalc@ifmt{#1}
+			{\zycalc@zyexpr@calc@b@array@c:\zycalc@zyexpr@error@message:,#2\zycalc@relax#3\zycalc@relax}
+			{\zycalc@zyexpr@calc@b@array@c#1,#2\zycalc@relax#3\zycalc@relax}}%
+}
+\gdef\zycalc@zyexpr@calc@b@array@b#1#2\zycalc@relax#3\zycalc@relax{%
+	\zycalc@zyexpr@onetype{#1}
+		{\zycalc@zyexpr@calc@a!#3:\zycalc@zyexpr@error@message:!}
+		{\zycalc@zyexpr@calc@b@array@b@n#1#2\zycalc@relax#3\zycalc@relax}
+		{\zycalc@zyexpr@calc@b@array@b@b#1#2\zycalc@relax#3\zycalc@relax}
+		{\zycalc@zyexpr@calc@a!#3:\zycalc@zyexpr@error@message:!}
+		{\zycalc@zyexpr@calc@a!#3:\zycalc@zyexpr@error@message:!}%
+}
+\gdef\zycalc@zyexpr@calc@b@array@b@n[#1#2]\zycalc@relax#3\zycalc@relax{%
+	\zycalc@ifx-#1
+		{\zycalc@zyexpr@calc@a!#3[#2]!}
+		{\zycalc@zyexpr@calc@a!#3[-#1#2]!}%
+}
+\gdef\zycalc@zyexpr@calc@b@array@b@b$#1$\zycalc@relax#2\zycalc@relax{%
+	\ifnum\csname zycalc@zyexpr@#1@bool\endcsname=1 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+		{\zycalc@zyexpr@calc@a!#2[-1/1]!}
+		{\zycalc@zyexpr@calc@a!#2[0/1]!}%
+}
+\gdef\zycalc@zyexpr@calc@b@array@c#1#2,#3\zycalc@relax#4\zycalc@relax{%
+	\zycalc@zyexpr@onetype{#1}
+		{\zycalc@zyexpr@calc@b@array@a#3\zycalc@relax#4:\zycalc@zyexpr@error@message:,\zycalc@relax}
+		{\zycalc@zyexpr@calc@b@array@c@n#1#2,#3\zycalc@relax#4\zycalc@relax}
+		{\zycalc@zyexpr@calc@b@array@c@b#1#2,#3\zycalc@relax#4\zycalc@relax}
+		{\zycalc@zyexpr@calc@b@array@a#3\zycalc@relax#4:\zycalc@zyexpr@error@message:,\zycalc@relax}
+		{\zycalc@zyexpr@calc@b@array@a#3\zycalc@relax#4:\zycalc@zyexpr@error@message:,\zycalc@relax}%
+}
+\gdef\zycalc@zyexpr@calc@b@array@c@n[#1#2],#3\zycalc@relax#4\zycalc@relax{%
+	\zycalc@ifx-#1
+		{\zycalc@zyexpr@calc@b@array@a#3\zycalc@relax#4[#2],\zycalc@relax}
+		{\zycalc@zyexpr@calc@b@array@a#3\zycalc@relax#4[-#1#2],\zycalc@relax}%
+}
+\gdef\zycalc@zyexpr@calc@b@array@c@b$#1$,#2\zycalc@relax#3\zycalc@relax{%
+	\ifnum\csname zycalc@zyexpr@#1@bool\endcsname=1 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+		{\zycalc@zyexpr@calc@b@array@a#2\zycalc@relax#3[-1/1],\zycalc@relax}
+		{\zycalc@zyexpr@calc@b@array@a#2\zycalc@relax#3[0/1],\zycalc@relax}%
+}
 \gdef\zycalc@zyexpr@calc@b@error(#1):#2:#3\zycalc@relax#4\zycalc@relax#5{%
 	\zycalc@zyexpr@calc@a:\zycalc@zyexpr@error@message:#3\zycalc@relax#4\zycalc@relax#5%
 }
-\gdef\zycalc@zyexpr@calc@b@number(#1)[#2]#3\zycalc@relax#4\zycalc@relax#5{%
-	\zycalc@zyexpr@calc@a[-#2]#3\zycalc@relax#4\zycalc@relax#5%
+\gdef\zycalc@zyexpr@calc@b@number(#1)[#2#3]#4\zycalc@relax#5\zycalc@relax#6{%
+	\zycalc@ifx-#2
+		{\zycalc@zyexpr@calc@a[#3]#4\zycalc@relax#5\zycalc@relax#6}
+		{\zycalc@zyexpr@calc@a[-#2#3]#4\zycalc@relax#5\zycalc@relax#6}%
 }
 \gdef\zycalc@zyexpr@calc@b@bool(#1)$#2$#3\zycalc@relax#4\zycalc@relax#5{%
 	\ifnum\csname zycalc@zyexpr@#2@bool\endcsname=1 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
@@ -434,11 +493,28 @@
 \gdef\zycalc@zyexpr@calc@b@func(#1)<#2>#3\zycalc@relax#4\zycalc@relax#5{%
 	\zycalc@zyexpr@calc@a:\zycalc@zyexpr@error@message:#3\zycalc@relax#4\zycalc@relax#5%
 }
+\gdef\zycalc@zyexpr@calc@array(#1)!#2!#3#4\zycalc@relax#5\zycalc@relax#6{%
+	\zycalc@zyexpr@onetype{#3}
+		{\zycalc@ifx!#3
+			{\zycalc@zyexpr@calc@array@a(#1){!#2!}#3#4\zycalc@relax#5\zycalc@relax#6}
+			{\zycalc@ifx:#3
+				{\zycalc@zyexpr@calc@error@a(#1){!#2!}#3#4\zycalc@relax#5\zycalc@relax#6}
+				{\zycalc@zyexpr@error}}}
+		{\zycalc@zyexpr@calc@number@a(#1){!#2!}#3#4\zycalc@relax#5\zycalc@relax#6}
+		{\zycalc@zyexpr@calc@bool@a(#1){!#2!}#3#4\zycalc@relax#5\zycalc@relax#6}
+		{\zycalc@zyexpr@calc@string@a(#1){!#2!}#3#4\zycalc@relax#5\zycalc@relax#6}
+		{\zycalc@zyexpr@calc@func@a(#1){!#2!}#3#4\zycalc@relax#5\zycalc@relax#6}%
+}
+\gdef\zycalc@zyexpr@calc@array@a(#1)#2!#3!#4\zycalc@relax#5\zycalc@relax#6{%
+	\expandafter\zycalc@zyexpr@calc@a\romannumeral-`?\csname zycalc@zyexpr@#1@op\endcsname{#2}{!#3!}#4\zycalc@relax#5\zycalc@relax#6%
+}
 \gdef\zycalc@zyexpr@calc@error(#1):#2:#3#4\zycalc@relax#5\zycalc@relax#6{%
 	\zycalc@zyexpr@onetype{#3}
-		{\zycalc@ifx:#3
-			{\zycalc@zyexpr@calc@error@a(#1){:#2:}#3#4\zycalc@relax#5\zycalc@relax#6}
-			{\zycalc@zyexpr@error}}
+		{\zycalc@ifx!#3
+			{\zycalc@zyexpr@calc@array@a(#1){:#2:}#3#4\zycalc@relax#5\zycalc@relax#6}
+			{\zycalc@ifx:#3
+				{\zycalc@zyexpr@calc@error@a(#1){:#2:}#3#4\zycalc@relax#5\zycalc@relax#6}
+				{\zycalc@zyexpr@error}}}
 		{\zycalc@zyexpr@calc@number@a(#1){:#2:}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@bool@a(#1){:#2:}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@string@a(#1){:#2:}#3#4\zycalc@relax#5\zycalc@relax#6}
@@ -449,9 +525,11 @@
 }
 \gdef\zycalc@zyexpr@calc@number(#1)[#2]#3#4\zycalc@relax#5\zycalc@relax#6{%
 	\zycalc@zyexpr@onetype{#3}
-		{\zycalc@ifx:#3
-			{\zycalc@zyexpr@calc@error@a(#1){[#2]}#3#4\zycalc@relax#5\zycalc@relax#6}
-			{\zycalc@zyexpr@error}}
+		{\zycalc@ifx!#3
+			{\zycalc@zyexpr@calc@array@a(#1){[#2]}#3#4\zycalc@relax#5\zycalc@relax#6}
+			{\zycalc@ifx:#3
+				{\zycalc@zyexpr@calc@error@a(#1){[#2]}#3#4\zycalc@relax#5\zycalc@relax#6}
+				{\zycalc@zyexpr@error}}}
 		{\zycalc@zyexpr@calc@number@a(#1){[#2]}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@bool@a(#1){[#2]}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@string@a(#1){[#2]}#3#4\zycalc@relax#5\zycalc@relax#6}
@@ -462,9 +540,11 @@
 }
 \gdef\zycalc@zyexpr@calc@bool(#1)$#2$#3#4\zycalc@relax#5\zycalc@relax#6{%
 	\zycalc@zyexpr@onetype{#3}
-		{\zycalc@ifx:#3
-			{\zycalc@zyexpr@calc@error@a(#1){$#2$}#3#4\zycalc@relax#5\zycalc@relax#6}
-			{\zycalc@zyexpr@error}}
+		{\zycalc@ifx!#3
+			{\zycalc@zyexpr@calc@array@a(#1){$#2$}#3#4\zycalc@relax#5\zycalc@relax#6}
+			{\zycalc@ifx:#3
+				{\zycalc@zyexpr@calc@error@a(#1){$#2$}#3#4\zycalc@relax#5\zycalc@relax#6}
+				{\zycalc@zyexpr@error}}}
 		{\zycalc@zyexpr@calc@number@a(#1){$#2$}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@bool@a(#1){$#2$}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@string@a(#1){$#2$}#3#4\zycalc@relax#5\zycalc@relax#6}
@@ -475,9 +555,11 @@
 }
 \gdef\zycalc@zyexpr@calc@string(#1)"#2"#3#4\zycalc@relax#5\zycalc@relax#6{%
 	\zycalc@zyexpr@onetype{#3}
-		{\zycalc@ifx:#3
-			{\zycalc@zyexpr@calc@error@a(#1){"#2"}#3#4\zycalc@relax#5\zycalc@relax#6}
-			{\zycalc@zyexpr@error}}
+		{\zycalc@ifx!#3
+			{\zycalc@zyexpr@calc@array@a(#1){"#2"}#3#4\zycalc@relax#5\zycalc@relax#6}
+			{\zycalc@ifx:#3
+				{\zycalc@zyexpr@calc@error@a(#1){"#2"}#3#4\zycalc@relax#5\zycalc@relax#6}
+				{\zycalc@zyexpr@error}}}
 		{\zycalc@zyexpr@calc@number@a(#1){"#2"}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@bool@a(#1){"#2"}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@string@a(#1){"#2"}#3#4\zycalc@relax#5\zycalc@relax#6}
@@ -488,9 +570,11 @@
 }
 \gdef\zycalc@zyexpr@calc@func(#1)<#2>#3#4\zycalc@relax#5\zycalc@relax#6{%
 	\zycalc@zyexpr@onetype{#3}
-		{\zycalc@ifx:#3
-			{\zycalc@zyexpr@calc@error@a(#1){<#2>}#3#4\zycalc@relax#5\zycalc@relax#6}
-			{\zycalc@zyexpr@error}}
+		{\zycalc@ifx!#3
+			{\zycalc@zyexpr@calc@array@a(#1){<#2>}#3#4\zycalc@relax#5\zycalc@relax#6}
+			{\zycalc@ifx:#3
+				{\zycalc@zyexpr@calc@error@a(#1){<#2>}#3#4\zycalc@relax#5\zycalc@relax#6}
+				{\zycalc@zyexpr@error}}}
 		{\zycalc@zyexpr@calc@number@a(#1){<#2>}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@bool@a(#1){<#2>}#3#4\zycalc@relax#5\zycalc@relax#6}
 		{\zycalc@zyexpr@calc@string@a(#1){<#2>}#3#4\zycalc@relax#5\zycalc@relax#6}
@@ -891,33 +975,48 @@
 		{\zycalc@ifx1#5
 			{\zycalc@ifx-#3
 				{\csname zycalc@zyexpr@^@op@e\endcsname#1/#2\zycalc@relax#4\zycalc@relax}
-				{\zycalc@zybitwise@half{#3#4}{0}{\csname zycalc@zyexpr@^@op@c\endcsname}\zycalc@relax1/1\zycalc@relax#1/#2\zycalc@relax}}
+				{\zycalc@zybitwise@half{#3#4}{0}{\csname zycalc@zyexpr@^@op@c\endcsname}\zycalc@relax#1/#2\zycalc@relax}}
 			{:\zycalc@zyexpr@error@message:}}
 		{:\zycalc@zyexpr@error@message:}%
 }
-\expandafter\gdef\csname zycalc@zyexpr@^@op@c\endcsname#1#2\zycalc@relax#3\zycalc@relax#4\zycalc@relax{%
+\expandafter\gdef\csname zycalc@zyexpr@^@op@c\endcsname#1#2\zycalc@relax#3#4/#5\zycalc@relax{%
+	\zycalc@ifx-#3
+		{\zycalc@ifx1#2
+			{\expandafter\expandafter\csname zycalc@zyexpr@^@op@c@b\endcsname\romannumeral-`?\zycalc@zyexpr@reverse@{#4}\zycalc@relax{#1}1\zycalc@relax/#5\zycalc@relax-}
+			{\expandafter\expandafter\csname zycalc@zyexpr@^@op@c@b\endcsname\romannumeral-`?\zycalc@zyexpr@reverse@{#4}\zycalc@relax{#1}0\zycalc@relax/#5\zycalc@relax+}}
+		{\expandafter\expandafter\csname zycalc@zyexpr@^@op@c@b\endcsname\romannumeral-`?\zycalc@zyexpr@reverse@{#3#4}\zycalc@relax{#1}#2\zycalc@relax/#5\zycalc@relax+}%
+}
+\expandafter\gdef\csname zycalc@zyexpr@^@op@c@b\endcsname#1\zycalc@relax#2#3\zycalc@relax{%
+	\csname zycalc@zyexpr@^@op@c@a\endcsname{#2}#3\zycalc@relax1/1\zycalc@relax#1%
+}
+\expandafter\gdef\csname zycalc@zyexpr@^@op@c@c\endcsname[#1/#2]#3{%
+	\zycalc@ifx-#3
+		{\expandafter[\expandafter-\romannumeral-`?\zycalc@zyexpr@reverse@{#1}/#2]}
+		{\expandafter[\romannumeral-`?\zycalc@zyexpr@reverse@{#1}/#2]}%
+}
+\expandafter\gdef\csname zycalc@zyexpr@^@op@c@a\endcsname#1#2\zycalc@relax#3\zycalc@relax#4\zycalc@relax{%
 	\zycalc@zybitwise@a#1\zycalc@relax0\zycalc@relax
 		{\zycalc@ifx0#2
-			{[#3]}
-			{\csname zycalc@zyexpr@^@op@cc\endcsname[#3]\zycalc@relax[#4]\zycalc@relax}}
+			{\csname zycalc@zyexpr@^@op@c@c\endcsname[#3]}
+			{\csname zycalc@zyexpr@^@op@cc\endcsname[#3]\zycalc@relax[#4]\zycalc@relax{\csname zycalc@zyexpr@^@op@c@c\endcsname}}}
 		{\zycalc@ifx0#2
-			{\expandafter\expandafter\csname zycalc@zyexpr@^@op@dd\endcsname\romannumeral-`?\csname zycalc@zyexpr@^@op@cc\endcsname[#4]\zycalc@relax[#4]\zycalc@relax\zycalc@relax#3\zycalc@relax{#1}{#2}\zycalc@relax}
-			{\expandafter\expandafter\csname zycalc@zyexpr@^@op@d\endcsname\romannumeral-`?\csname zycalc@zyexpr@^@op@cc\endcsname[#3]\zycalc@relax[#4]\zycalc@relax\zycalc@relax#4\zycalc@relax{#1}#2\zycalc@relax}}%
+			{\expandafter\expandafter\csname zycalc@zyexpr@^@op@dd\endcsname\romannumeral-`?\csname zycalc@zyexpr@^@op@cc\endcsname[#4]\zycalc@relax[#4]\zycalc@relax{}\zycalc@relax#3\zycalc@relax{#1}{#2}\zycalc@relax}
+			{\expandafter\expandafter\csname zycalc@zyexpr@^@op@d\endcsname\romannumeral-`?\csname zycalc@zyexpr@^@op@cc\endcsname[#3]\zycalc@relax[#4]\zycalc@relax{}\zycalc@relax#4\zycalc@relax{#1}#2\zycalc@relax}}%
 }
 \expandafter\gdef\csname zycalc@zyexpr@^@op@cc\endcsname[#1/#2]\zycalc@relax[#3/#4]\zycalc@relax{%
-	\expandafter\expandafter\csname zycalc@zyexpr@^@op@cc@a\endcsname\romannumeral-`?\zymultiply{#1}{#3}\zycalc@relax#2\zycalc@relax#4\zycalc@relax
+	\expandafter\expandafter\csname zycalc@zyexpr@^@op@cc@a\endcsname\romannumeral-`?\zycalc@@zymultiply{#1}{#3}\zycalc@relax#2\zycalc@relax#4\zycalc@relax
 }
 \expandafter\gdef\csname zycalc@zyexpr@^@op@cc@a\endcsname#1\zycalc@relax#2\zycalc@relax#3\zycalc@relax{%
 	\expandafter\expandafter\csname zycalc@zyexpr@^@op@cc@b\endcsname\romannumeral-`?\zycalc@@zymultiply{#2}{#3}\zycalc@relax#1\zycalc@relax
 }
-\expandafter\gdef\csname zycalc@zyexpr@^@op@cc@b\endcsname#1\zycalc@relax#2\zycalc@relax{%
-	[#2/#1]%
+\expandafter\gdef\csname zycalc@zyexpr@^@op@cc@b\endcsname#1\zycalc@relax#2\zycalc@relax#3{%
+	#3[#2/#1]%
 }
 \expandafter\gdef\csname zycalc@zyexpr@^@op@d\endcsname[#1]\zycalc@relax#2\zycalc@relax#3#4\zycalc@relax{%
-	\expandafter\expandafter\csname zycalc@zyexpr@^@op@dd\endcsname\romannumeral-`?\csname zycalc@zyexpr@^@op@cc\endcsname[#2]\zycalc@relax[#2]\zycalc@relax\zycalc@relax#1\zycalc@relax{#3}#4\zycalc@relax
+	\expandafter\expandafter\csname zycalc@zyexpr@^@op@dd\endcsname\romannumeral-`?\csname zycalc@zyexpr@^@op@cc\endcsname[#2]\zycalc@relax[#2]\zycalc@relax{}\zycalc@relax#1\zycalc@relax{#3}#4\zycalc@relax
 }
 \expandafter\gdef\csname zycalc@zyexpr@^@op@dd\endcsname[#1]\zycalc@relax#2\zycalc@relax#3#4\zycalc@relax{%
-	\zycalc@zybitwise@half{#3}{0}{\csname zycalc@zyexpr@^@op@c\endcsname}\zycalc@relax#2\zycalc@relax#1\zycalc@relax
+	\zycalc@zybitwise@half{#3}{0}{\csname zycalc@zyexpr@^@op@c@a\endcsname}\zycalc@relax#2\zycalc@relax#1\zycalc@relax
 }
 \expandafter\gdef\csname zycalc@zyexpr@^@op@e\endcsname#1#2/#3\zycalc@relax#4\zycalc@relax{%
 	\zycalc@ifx-#1
