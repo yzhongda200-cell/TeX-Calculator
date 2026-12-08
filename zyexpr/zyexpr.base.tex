@@ -376,10 +376,17 @@
 	\zycalc@ifmt{#3}
 		{\zycalc@zyexpr@e@b"#1"#4\zycalc@relax#5\zycalc@relax}
 		{\zycalc@ifx(#2
-			{\zycalc@zyexpr@e@op#2#3\zycalc@relax"#1"#4\zycalc@relax#5\zycalc@relax}
+			{\zycalc@zyexpr@e@strings@a"#1"#2#3\zycalc@relax#4\zycalc@relax#5\zycalc@relax}
 			{\zycalc@zyexpr@ifcat8{#2}
 				{\zycalc@zyexpr@e@delimiter#2#3\zycalc@relax"#1"#4\zycalc@relax#5\zycalc@relax}
 				{\zycalc@zyexpr@outputmode{:\zycalc@zyexpr@error@message:}}}}%
+}
+\gdef\zycalc@zyexpr@e@strings@a"#1"(#2#3)#4#5\zycalc@relax#6\zycalc@relax#7\zycalc@relax{%
+	\zycalc@ifmt{#5}
+		{\zycalc@zyexpr@e@b:\zycalc@zyexpr@error@message:#6\zycalc@relax#7\zycalc@relax}
+		{\zycalc@ifx&#2
+			{\zycalc@zyexpr@e@op(#2#3)#4#5\zycalc@relax"#1"#6\zycalc@relax#7\zycalc@relax}
+			{\zycalc@zyexpr@outputmode{:\zycalc@zyexpr@error@message:}}}%
 }
 \gdef\zycalc@zyexpr@e@delimiter#1#2\zycalc@relax#3\zycalc@relax(#4)#5\zycalc@relax{%
 	\zycalc@ifmt{#5}
