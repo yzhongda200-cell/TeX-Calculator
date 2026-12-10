@@ -15,6 +15,7 @@
 \gdef\zycalc@zyexpr@str@cat{10}% str
 \gdef\zycalc@zyexpr@error@cat{10}% error
 \gdef\zycalc@zyexpr@number@cat{10}% number
+\gdef\zycalc@zyexpr@scalar@cat{10}% scalar
 \gdef\zycalc@zyexpr@not@cat{10}% not
 \gdef\zycalc@zyexpr@fact@cat{10}% fact
 \gdef\zycalc@zyexpr@sign@cat{10}% sign
@@ -129,6 +130,17 @@
 	\ifnum\csname zycalc@zyexpr@#1@bool\endcsname=1 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
 		{[1/1]}
 		{[0/1]}%
+}
+\gdef\zycalc@zyexpr@scalar@function#1{%
+	\expandafter\zycalc@zyexpr@scalar@function@a\romannumeral-`?\zycalc@zyexpr@s{#1}\zycalc@zyexpr@until\zycalc@relax
+}
+\gdef\zycalc@zyexpr@scalar@function@a#1#2\zycalc@relax{%
+	\zycalc@ifx!#1
+		{\zycalc@zyexpr@scalar@function@b#1#2\zycalc@relax}
+		{:\zycalc@zyexpr@error@message:}%
+}
+\gdef\zycalc@zyexpr@scalar@function@b!#1!\zycalc@relax{%
+	\zycalc@zyexpr@until{#1}%
 }
 \gdef\zycalc@zyexpr@not@function#1{%
 	\expandafter\zycalc@zyexpr@not@function@a\romannumeral-`?\zycalc@zyexpr@s{#1}\zycalc@zyexpr@until\zycalc@relax
