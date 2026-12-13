@@ -483,8 +483,8 @@
 \gdef\zycalc@zyexpr@sequence@function@eeee#1,#2,$#3$#4\zycalc@relax{%
 	\zycalc@ifmt{#4}
 		{\ifnum\csname zycalc@zyexpr@#3@bool\endcsname=1 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
-			{\zycalc@zyexpr@sequence@function@e#1,#2,[1/1]\zycalc@relax}
-			{\zycalc@zyexpr@sequence@function@e#1,#2,[0/1]\zycalc@relax}}
+			{\zycalc@zyexpr@sequence@function@f#1,#2,[1/1]\zycalc@relax}
+			{\zycalc@zyexpr@sequence@function@f#1,#2,[0/1]\zycalc@relax}}
 		{:\zycalc@zyexpr@error@message:}%
 }
 \gdef\zycalc@zyexpr@sequence@function@f[#1],[#2#3/#4],[#5]#6\zycalc@relax{%
@@ -497,7 +497,7 @@
 \gdef\zycalc@zyexpr@sequence@function@ff#1#2[#3][#4]\zycalc@relax{%
 	\zycalc@ifmt{#2}
 		{\zycalc@ifx0#1
-			{!!}
+			{\@firstoftwo{!!}}
 			{\expandafter\zycalc@zyexpr@sequence@function@fff\romannumeral-`?\expandafter\expandafter\csname zycalc@zyexpr@+@op\endcsname\expandafter{\romannumeral-`?\expandafter\expandafter\csname zycalc@zyexpr@*@op\endcsname\expandafter{\expandafter[\romannumeral-`?\expandafter\zycalc@zyexpr@reverse@\expandafter{\romannumeral-`?\zycalc@zydivide@compadd{#1}{1}}/1]}{[#4]}}{[#3]}#1[#4]\zycalc@relax}}
 		{\expandafter\zycalc@zyexpr@sequence@function@fff\romannumeral-`?\expandafter\expandafter\csname zycalc@zyexpr@+@op\endcsname\expandafter{\romannumeral-`?\expandafter\expandafter\csname zycalc@zyexpr@*@op\endcsname\expandafter{\expandafter[\romannumeral-`?\expandafter\zycalc@zyexpr@reverse@\expandafter{\romannumeral-`?\zycalc@zydivide@compadd{#1#2}{1}}/1]}{[#4]}}{[#3]}#1#2[#4]\zycalc@relax}%
 }
